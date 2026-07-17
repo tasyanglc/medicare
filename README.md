@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Medicare Dental Clinic - Sistem Penjadwalan Pasien
 
-## Getting Started
+Medicare Dental Clinic adalah website operasional klinik gigi berbasis **Next.js** dan **Tailwind CSS v4** dengan library komponen **shadcn/ui**. Website ini dirancang khusus untuk mempermudah proses penjadwalan pasien (appointment) secara mandiri.
 
-First, run the development server:
+Website ini dibuat untuk memenuhi tugas mata kuliah dengan mengimplementasikan 5 konsep utama pengembangan frontend.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Fitur Utama
+1. **Home / Landing Page**: Halaman penyambutan pasien dengan navigasi header dan footer terintegrasi.
+2. **Treatment Options**: Daftar menu perawatan gigi yang ditawarkan oleh klinik (Scaling, Konservasi Gigi, Ortodonti, dll).
+3. **Medical Doctors**: Halaman pencarian dan penyaringan data 8 dokter spesialis gigi berdasarkan spesialisasi mereka (Periodontist, Orthodontist, dll).
+4. **Appointment Booking**: Formulir pemesanan jadwal konsultasi yang terintegrasi dengan penyimpanan lokal (*browser memory*) agar data tetap tersimpan saat berpindah halaman.
+5. **Daftar Booking & Batal**: Daftar janji temu terdaftar yang bisa dicari berdasarkan nama pasien dan dapat dibatalkan sewaktu-waktu.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 💡 Implementasi 5 Kriteria Frontend
 
-## Learn More
+### 1. Mapping Concept (`.map()`)
+Digunakan untuk merender list data dinamis dari bentuk array ke elemen HTML:
+* **Daftar Dokter**: Memetakan array `filteredDoctors` untuk dirender menjadi kartu profil dokter (`<DoctorCard>`) di halaman `/doctors`.
+* **Dropdown Dokter**: Memetakan daftar `DOCTORS` untuk memuat opsi pilihan pada select dropdown form booking di halaman `/appointment`.
+* **Daftar Janji Temu**: Memetakan data `filteredAppointments` untuk menampilkan baris data janji temu aktif menggunakan `<AppointmentCard>` di halaman `/appointment`.
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Search & Filtering Feature (Fitur Pencarian & Filter)
+Fitur penyaringan data real-time menggunakan fungsi `.filter()` bawaan JavaScript:
+* **Pencarian Dokter**: Pengguna dapat mengetikkan nama dokter gigi pada kolom pencarian di `/doctors`.
+* **Filter Spesialisasi**: Pengguna dapat menyaring spesialisasi dokter (Periodontist, Orthodontist, Endodontist, dll) menggunakan select dropdown di `/doctors`.
+* **Pencarian Janji Temu**: Memudahkan admin/pasien mencari data booking berdasarkan nama pasien di `/appointment`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. Conditional Rendering (Tampilan Kondisional)
+Mengatur tampilan elemen web secara dinamis berdasarkan kondisi state tertentu:
+* **Navigasi Halaman**: Layout root memanfaatkan routing Next.js (`Link` & `usePathname`) untuk berpindah antar halaman.
+* **Pesan "Tidak Ditemukan"**: Menampilkan pesan peringatan dinamis jika hasil pencarian dokter atau pencarian nama pasien di list booking menghasilkan data kosong.
+* **Fallback Gambar**: Kartu dokter secara kondisional memuat gambar asli jika tersedia, atau menampilkan avatar SVG default jika properti gambar diatur ke `#`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. React Controlled Form (Formulir Terkontrol State)
+Mengamankan pengiriman data dengan mengikat *input value* ke state React:
+* **Form Booking**: Seluruh input (`patientName`, `doctorId`, `date`, `timeSlot`) di halaman `/appointment` dikendalikan menggunakan state `bookingForm` dan diperbarui melalui satu fungsi penanganan terpusat (`handleFormChange`).
 
-## Deploy on Vercel
+### 5. Reusable Components (Komponen yang Dapat Digunakan Kembali)
+Meningkatkan efisiensi kode dengan memisahkan komponen modular:
+* **`<FormField />`**: Komponen pembungkus input yang menyatukan label dan struktur form input agar seragam.
+* **`<DoctorCard />`**: Komponen kartu profil dokter yang dipanggil berulang di halaman `/doctors`.
+* **`<AppointmentCard />`**: Komponen log janji temu yang dipanggil berulang di halaman `/appointment`.
+* **Komponen UI Primitive (shadcn/ui)**: Pemanfaatan komponen reusable `<Button>`, `<Input>`, dan `<Card>` yang terinstal di bawah folder `@/components/ui/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠️ Persiapan Menjalankan Proyek Secara Lokal
+
+1. **Clone repositori ini**:
+   ```bash
+   git clone https://github.com/tasyanglc/medicare.git
+   cd medicare
+   ```
+
+2. **Instal seluruh dependensi**:
+   ```bash
+   npm install
+   ```
+
+3. **Jalankan server pengembangan lokal**:
+   ```bash
+   npm run dev
+   ```
+   Buka browser dan akses [http://localhost:3000](http://localhost:3000).
+
+4. **Lakukan Build Produksi (Opsional)**:
+   ```bash
+   npm run build
+   ```
