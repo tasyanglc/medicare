@@ -6,7 +6,7 @@ Website ini dibuat untuk memenuhi tugas mata kuliah dengan mengimplementasikan 5
 
 ---
 
-## 🚀 Fitur Utama
+## Core Features
 1. **Home / Landing Page**: Halaman penyambutan pasien dengan navigasi header dan footer terintegrasi.
 2. **Treatment Options**: Daftar menu perawatan gigi yang ditawarkan oleh klinik (Scaling, Konservasi Gigi, Ortodonti, dll).
 3. **Medical Doctors**: Halaman pencarian dan penyaringan data 8 dokter spesialis gigi berdasarkan spesialisasi mereka (Periodontist, Orthodontist, dll).
@@ -15,7 +15,7 @@ Website ini dibuat untuk memenuhi tugas mata kuliah dengan mengimplementasikan 5
 
 ---
 
-## 💡 Implementasi 5 Kriteria Frontend
+## Concept Implementations
 
 ### 1. Mapping Concept (`.map()`)
 Digunakan untuk merender list data dinamis dari bentuk array ke elemen HTML:
@@ -48,7 +48,7 @@ Meningkatkan efisiensi kode dengan memisahkan komponen modular:
 
 ---
 
-## 🛠️ Persiapan Menjalankan Proyek Secara Lokal
+## Persiapan Menjalankan Proyek Secara Lokal
 
 1. **Clone repositori ini**:
    ```bash
@@ -71,3 +71,6 @@ Meningkatkan efisiensi kode dengan memisahkan komponen modular:
    ```bash
    npm run build
    ```
+
+## Menjalankan Proyek Secara Langsung
+* Buka browser dan akses link berikut (https://medicare-beta-version.vercel.app/)
