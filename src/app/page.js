@@ -5,23 +5,22 @@ import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center text-center py-20 gap-6 max-w-2xl mx-auto">
+    <div className="flex flex-col items-center justify-center text-center py-36 gap-12 max-w-2xl mx-auto">
       <Image
         src="/logo.png"
         alt="Medicare Logo"
         width={120}
         height={120}
-        className="animate-bounce"
         priority
       />
-      <h1 className="text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-5xl">
+      <h1 className="text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-5xl leading-tight">
         Selamat Datang di <span className="text-rose-600">Medicare Dental Clinic</span>
       </h1>
-      <p className="text-xl text-zinc-600 dark:text-zinc-400">
+      <p className="text-xl leading-relaxed text-zinc-600 dark:text-zinc-400">
         Pelayanan kesehatan gigi operasional modern, terintegrasi, dan profesional. 
         Pilih jadwal konsultasi Anda dengan dokter spesialis gigi terbaik kami sekarang.
       </p>
-      <div className="flex gap-4">
+      <div className="flex gap-6">
         <Link href="/doctors">
           <Button
             variant="outline"
